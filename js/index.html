@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!-- Indica el idioma principal del documento. -->
+<html lang="es">
+
+<!-- Contiene metadatos, configuracion y enlaces de recursos. -->
+<head>
+    <!-- Define la codificacion de caracteres para mostrar acentos correctamente. -->
+    <meta charset="UTF-8">
+
+    <!-- Ajusta el contenido al ancho y escala de cada dispositivo. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Carga los estilos visuales del juego. -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Establece el titulo que se muestra en la pestana del navegador. -->
+    <title>Trivia de Spider-Man</title>
+</head>
+
+<!-- Contiene todo el contenido visible del juego. -->
+<body>
+    <!-- Presenta el encabezado principal y el contexto del trivia. -->
+    <header>
+        <!-- Identifica el nombre del juego. -->
+        <h1>Trivia de Spider-Man</h1>
+
+        <!-- Resume el objetivo para el usuario. -->
+        <p>Demuestra cuanto sabes sobre el trepamuros.</p>
+    </header>
+
+    <!-- Agrupa el contenido principal e interactivo del trivia. -->
+    <main>
+        <!-- Muestra el progreso de la partida. -->
+        <section aria-labelledby="titulo-progreso">
+            <h2 id="titulo-progreso">Progreso</h2>
+            <p><strong id="texto-progreso">Pregunta 1 de 10</strong></p>
+            <progress id="barra-progreso" value="1" max="10" aria-label="Pregunta actual">1 de 10</progress>
+        </section>
+
+        <!-- Contiene la pregunta actual y las opciones de respuesta. -->
+        <section aria-labelledby="titulo-pregunta">
+            <!-- Presenta el numero y el enunciado de la pregunta. -->
+            <h2 id="titulo-pregunta">Pregunta 1</h2>
+            <p id="enunciado-pregunta">¿Cual es el nombre real de Spider-Man?</p>
+
+            <!-- Agrupa las respuestas relacionadas con la pregunta. -->
+            <form id="formulario-trivia" novalidate>
+                <!-- Define un conjunto de opciones exclusivas. -->
+                <fieldset id="opciones-respuesta">
+                    <!-- Describe el tema del grupo de respuestas. -->
+                    <legend>Selecciona una respuesta</legend>
+                </fieldset>
+
+                <!-- Permite enviar la respuesta elegida. -->
+                <button type="submit">Responder</button>
+
+                <!-- Anuncia el resultado de la respuesta sin mover el foco. -->
+                <p id="resultado-respuesta" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <!-- Muestra el puntaje acumulado del jugador. -->
+        <aside aria-label="Marcador">
+            <h2>Marcador</h2>
+            <p>Puntuacion: <strong id="puntuacion">0</strong></p>
+        </aside>
+    </main>
+
+    <!-- Contiene informacion secundaria al final de la pagina. -->
+    <footer>
+        <p>Spider-Man Trivia</p>
+    </footer>
+
+    <!-- Carga la logica que valida las respuestas del formulario. -->
+    <script src="script.js" defer></script>
+</body>
+</html>
